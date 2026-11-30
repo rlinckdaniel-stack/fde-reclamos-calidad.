@@ -1,0 +1,102 @@
+$ python scripts/demo_errores.py
+
+=== A. Entrada inválida ===
+17:39:42 ERROR   motor | Entrada inválida. Campos: ['fecha_recepcion', 'mensaje']
+17:39:42 ERROR   motor |   - fecha_recepcion: la fecha de recepción no puede ser futura (recibido: '2026-12-03')
+17:39:42 ERROR   motor |   - mensaje: String should have at least 15 characters (recibido: 'chapas mal')
+{
+  "ok": false,
+  "error": {
+    "ok": false,
+    "tipo_error": "entrada_invalida",
+    "mensaje": "fecha_recepcion: la fecha de recepción no puede ser futura (recibido: '2026-12-03'); mensaje: String should have at least 15 characters (recibido: 'chapas mal')",
+    "campos_fallidos": [
+      "fecha_recepcion",
+      "mensaje"
+    ],
+    "intentos": 0,
+    "reintentable": false,
+    "accion": "derivar_a_analista"
+  },
+  "metricas": {
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5",
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "costo_usd": 0.0,
+    "latencia_ms": 0.0,
+    "intentos": 0
+  }
+}
+
+=== B. Error de la API real (API key inválida) ===
+17:39:42 INFO    motor | Consulta de 'Metalúrgica Andina SRL' por whatsapp | modelo=claude-haiku-4-5 | prompt=v1.0
+17:39:42 ERROR   motor | Intento 1: error de API [autenticacion] API key inválida (401): {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChZXE1ejkY1x4UprhPL6M"}
+17:39:42 ERROR   motor | FALLÓ tras 1 intento(s): autenticacion -> se deriva a la analista
+{
+  "ok": false,
+  "error": {
+    "ok": false,
+    "tipo_error": "autenticacion",
+    "mensaje": "API key inválida (401): {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChZXE1ejkY1x4UprhPL6M\"}",
+    "campos_fallidos": [],
+    "intentos": 1,
+    "reintentable": false,
+    "accion": "derivar_a_analista"
+  },
+  "metricas": {
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5",
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "costo_usd": 0.0,
+    "latencia_ms": 108.6,
+    "intentos": 1
+  }
+}
+
+=== C. Salida inválida en ambos intentos (proveedor de prueba) ===
+17:39:42 INFO    motor | Consulta de 'Metalúrgica Andina SRL' por whatsapp | modelo=claude-haiku-4-5 | prompt=v1.0
+17:39:42 INFO    motor | Intento 1: 0 ms | tokens in/out 0/0 | stop=end_turn
+17:39:42 WARNING motor | Intento 1: la salida NO validó. Campos que fallaron: ['lote', 'prioridad', 'resumen', 'respuesta_sugerida', 'confianza']
+17:39:42 WARNING motor |   - lote: lote 'LT-2026-99999' no aparece en el mensaje del cliente (valor inventado) (recibido: 'LT-2026-99999')
+17:39:42 WARNING motor |   - prioridad: Input should be 'alta', 'media' or 'baja' (recibido: 'urgente')
+17:39:42 WARNING motor |   - resumen: String should have at least 20 characters (recibido: 'Chapas onduladas')
+17:39:42 WARNING motor |   - respuesta_sugerida: String should have at least 40 characters (recibido: 'Lo vemos.')
+17:39:42 WARNING motor |   - confianza: Input should be less than or equal to 1 (recibido: 1.3)
+17:39:42 WARNING motor | Reintentando con los errores por campo como corrección...
+17:39:42 INFO    motor | Intento 2: 0 ms | tokens in/out 0/0 | stop=end_turn
+17:39:42 WARNING motor | Intento 2: la salida NO validó. Campos que fallaron: ['lote', 'prioridad', 'resumen', 'respuesta_sugerida', 'confianza']
+17:39:42 WARNING motor |   - lote: lote 'LT-2026-99999' no aparece en el mensaje del cliente (valor inventado) (recibido: 'LT-2026-99999')
+17:39:42 WARNING motor |   - prioridad: Input should be 'alta', 'media' or 'baja' (recibido: 'urgente')
+17:39:42 WARNING motor |   - resumen: String should have at least 20 characters (recibido: 'Chapas onduladas')
+17:39:42 WARNING motor |   - respuesta_sugerida: String should have at least 40 characters (recibido: 'Lo vemos.')
+17:39:42 WARNING motor |   - confianza: Input should be less than or equal to 1 (recibido: 1.3)
+17:39:42 ERROR   motor | FALLÓ tras 2 intento(s): validacion -> se deriva a la analista
+{
+  "ok": false,
+  "error": {
+    "ok": false,
+    "tipo_error": "validacion",
+    "mensaje": "lote: lote 'LT-2026-99999' no aparece en el mensaje del cliente (valor inventado) (recibido: 'LT-2026-99999'); prioridad: Input should be 'alta', 'media' or 'baja' (recibido: 'urgente'); resumen: String should have at least 20 characters (recibido: 'Chapas onduladas'); respuesta_sugerida: String should have at least 40 characters (recibido: 'Lo vemos.'); confianza: Input should be less than or equal to 1 (recibido: 1.3)",
+    "campos_fallidos": [
+      "lote",
+      "prioridad",
+      "resumen",
+      "respuesta_sugerida",
+      "confianza"
+    ],
+    "intentos": 2,
+    "reintentable": false,
+    "accion": "derivar_a_analista"
+  },
+  "metricas": {
+    "proveedor": "prueba",
+    "modelo": "claude-haiku-4-5",
+    "tokens_entrada": 0,
+    "tokens_salida": 0,
+    "costo_usd": 0.0,
+    "latencia_ms": 1.4,
+    "intentos": 2
+  }
+}

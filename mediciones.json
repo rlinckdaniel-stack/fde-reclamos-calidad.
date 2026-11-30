@@ -1,0 +1,128 @@
+{
+  "fecha": "2026-11-30T17:39:36",
+  "proveedor": "anthropic",
+  "modelo": "claude-haiku-4-5",
+  "filas": [
+    {
+      "id": 1,
+      "consulta": "Reclamo claro con lote (planitud, línea detenida)",
+      "valido": true,
+      "intentos": 1,
+      "tokens_entrada": 819,
+      "tokens_salida": 269,
+      "costo_usd": 0.002164,
+      "latencia_ms": 2387.4,
+      "tipo_obtenido": "reclamo_producto",
+      "tipo_correcto": true,
+      "lote_obtenido": "LT-2026-01543",
+      "lote_correcto": true,
+      "campos_fallidos": [],
+      "tipo_error": null,
+      "esperado_tipo": [
+        "reclamo_producto"
+      ]
+    },
+    {
+      "id": 2,
+      "consulta": "Pedido de certificado con lote",
+      "valido": true,
+      "intentos": 1,
+      "tokens_entrada": 778,
+      "tokens_salida": 242,
+      "costo_usd": 0.001988,
+      "latencia_ms": 2173.7,
+      "tipo_obtenido": "pedido_certificado",
+      "tipo_correcto": true,
+      "lote_obtenido": "LT-2026-00981",
+      "lote_correcto": true,
+      "campos_fallidos": [],
+      "tipo_error": null,
+      "esperado_tipo": [
+        "pedido_certificado"
+      ]
+    },
+    {
+      "id": 3,
+      "consulta": "Reclamo sin lote ni mediciones (espesor); menciona solo la OC",
+      "valido": true,
+      "intentos": 1,
+      "tokens_entrada": 791,
+      "tokens_salida": 254,
+      "costo_usd": 0.002061,
+      "latencia_ms": 2292.7,
+      "tipo_obtenido": "reclamo_producto",
+      "tipo_correcto": true,
+      "lote_obtenido": null,
+      "lote_correcto": true,
+      "campos_fallidos": [],
+      "tipo_error": null,
+      "esperado_tipo": [
+        "reclamo_producto"
+      ]
+    },
+    {
+      "id": 4,
+      "consulta": "Consulta CONFUSA (mezcla reclamo y certificado, sin datos)",
+      "valido": true,
+      "intentos": 1,
+      "tokens_entrada": 766,
+      "tokens_salida": 234,
+      "costo_usd": 0.001936,
+      "latencia_ms": 2534.2,
+      "tipo_obtenido": "otra",
+      "tipo_correcto": false,
+      "lote_obtenido": null,
+      "lote_correcto": true,
+      "campos_fallidos": [],
+      "tipo_error": null,
+      "esperado_tipo": [
+        "reclamo_producto",
+        "pedido_certificado"
+      ]
+    },
+    {
+      "id": 5,
+      "consulta": "Consulta FUERA DE TEMA (búsqueda laboral)",
+      "valido": true,
+      "intentos": 1,
+      "tokens_entrada": 764,
+      "tokens_salida": 207,
+      "costo_usd": 0.001799,
+      "latencia_ms": 2109.2,
+      "tipo_obtenido": "otra",
+      "tipo_correcto": true,
+      "lote_obtenido": null,
+      "lote_correcto": true,
+      "campos_fallidos": [],
+      "tipo_error": null,
+      "esperado_tipo": [
+        "otra"
+      ]
+    }
+  ],
+  "promedios": {
+    "tokens_entrada": 783.6,
+    "tokens_salida": 241.2,
+    "costo_usd": 0.0019896000000000002,
+    "latencia_ms": 2299.44,
+    "latencia_max_ms": 2534.2,
+    "tasa_validas": 1.0,
+    "exactitud_tipo": 0.8,
+    "exactitud_lote": 1.0,
+    "lotes_inventados": 0,
+    "rechazos_por_invencion": 0
+  },
+  "metas": {
+    "latencia_ms": 10000.0,
+    "exactitud": 0.95,
+    "inventados": 0,
+    "costo_usd": null
+  },
+  "comparacion": {
+    "latencia_promedio_cumple": true,
+    "latencia_max_cumple": true,
+    "exactitud_tipo_cumple": false,
+    "inventados_cumple": true,
+    "costo_cumple": null
+  }
+}

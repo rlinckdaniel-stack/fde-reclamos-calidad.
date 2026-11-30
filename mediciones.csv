@@ -1,0 +1,6 @@
+id,consulta,valido,intentos,tokens_entrada,tokens_salida,costo_usd,latencia_ms,tipo_obtenido,tipo_correcto,lote_obtenido,lote_correcto,tipo_error
+1,"Reclamo claro con lote (planitud, línea detenida)",True,1,819,269,0.002164,2387.4,reclamo_producto,True,LT-2026-01543,True,
+2,Pedido de certificado con lote,True,1,778,242,0.001988,2173.7,pedido_certificado,True,LT-2026-00981,True,
+3,Reclamo sin lote ni mediciones (espesor); menciona solo la OC,True,1,791,254,0.002061,2292.7,reclamo_producto,True,,True,
+4,"Consulta CONFUSA (mezcla reclamo y certificado, sin datos)",True,1,766,234,0.001936,2534.2,otra,False,,True,
+5,Consulta FUERA DE TEMA (búsqueda laboral),True,1,764,207,0.001799,2109.2,otra,True,,True,

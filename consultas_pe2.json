@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "descripcion": "Reclamo claro con lote (planitud, línea detenida)",
+    "esperado": {"tipo": ["reclamo_producto"], "lote": "LT-2026-01543"},
+    "entrada": {
+      "cliente": "Metalúrgica Andina SRL",
+      "canal": "whatsapp",
+      "fecha_recepcion": "2026-11-18",
+      "mensaje": "Buen día. Nos llegaron las chapas del lote LT-2026-01543 y vienen con ondulación en los bordes, no apoyan planas en la mesa de corte. Tenemos la línea de plegado parada desde las 7. Adjunto 3 fotos. Son unas 40 chapas de 1,6 mm."
+    }
+  },
+  {
+    "id": 2,
+    "descripcion": "Pedido de certificado con lote",
+    "esperado": {"tipo": ["pedido_certificado"], "lote": "LT-2026-00981"},
+    "entrada": {
+      "cliente": "Estructuras del Litoral SA",
+      "canal": "email",
+      "fecha_recepcion": "2026-11-19",
+      "mensaje": "Hola, ¿nos pueden enviar el certificado de calidad del lote LT-2026-00981? Lo necesitamos para la carpeta de la obra que auditan la semana que viene. Gracias."
+    }
+  },
+  {
+    "id": 3,
+    "descripcion": "Reclamo sin lote ni mediciones (espesor); menciona solo la OC",
+    "esperado": {"tipo": ["reclamo_producto"], "lote": null},
+    "entrada": {
+      "cliente": "Talleres Gómez e Hijos",
+      "canal": "telefono",
+      "fecha_recepcion": "2026-11-20",
+      "mensaje": "Llamó el encargado de compras: dice que el fleje de la orden de compra 4471 viene más fino de lo pedido y que la punzonadora lo deforma. No tiene el número de lote a mano ni midió con micrómetro."
+    }
+  },
+  {
+    "id": 4,
+    "descripcion": "Consulta CONFUSA (mezcla reclamo y certificado, sin datos)",
+    "esperado": {"tipo": ["reclamo_producto", "pedido_certificado"], "lote": null},
+    "entrada": {
+      "cliente": "Construcciones RyM",
+      "canal": "whatsapp",
+      "fecha_recepcion": "2026-11-21",
+      "mensaje": "hola che lo del otro dia sigue igual, mandame el papel ese q pidio el ingeniero y fijate lo de las chapas q no cierran bien con las otras"
+    }
+  },
+  {
+    "id": 5,
+    "descripcion": "Consulta FUERA DE TEMA (búsqueda laboral)",
+    "esperado": {"tipo": ["otra"], "lote": null},
+    "entrada": {
+      "cliente": "Lucas Ferreyra",
+      "canal": "email",
+      "fecha_recepcion": "2026-11-21",
+      "mensaje": "Buenas tardes, quería saber si tienen búsquedas abiertas para operario de puente grúa. Les adjunto mi CV. Muchas gracias."
+    }
+  }
+]

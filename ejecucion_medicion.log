@@ -1,0 +1,150 @@
+$ python scripts/medir.py   # 2026-11-30 17:39:24 | anthropic/claude-haiku-4-5
+
+=== Consulta 1: Reclamo claro con lote (planitud, línea detenida) ===
+17:39:24 INFO    motor | Consulta de 'Metalúrgica Andina SRL' por whatsapp | modelo=claude-haiku-4-5 | prompt=v1.0
+17:39:26 INFO    motor | Intento 1: 2387 ms | tokens in/out 819/269 | stop=end_turn
+17:39:26 INFO    motor | OK: salida validada en 1 intento(s) | 2387.4 ms | USD 0.002164
+{
+  "ok": true,
+  "salida": {
+    "tipo": "reclamo_producto",
+    "categoria_defecto": "planitud",
+    "lote": "LT-2026-01543",
+    "producto": "chapas 1,6 mm",
+    "evidencia_faltante": [],
+    "prioridad": "alta",
+    "resumen": "Chapas con ondulación en bordes, no apoyan planas. Línea de plegado parada desde las 7. 40 unidades afectadas.",
+    "respuesta_sugerida": "Buen día. Recibimos tu reclamo del lote LT-2026-01543 por ondulación en bordes que detiene tu línea de plegado. Vimos las 3 fotos adjuntas. Confirmamos: 40 chapas de 1,6 mm afectadas. Escalamos esto a Calidad de inmediato para análisis y definición de acciones. Te contactaremos en breve con los próximos pasos.",
+    "confianza": 0.95
+  },
+  "metricas": {
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5",
+    "tokens_entrada": 819,
+    "tokens_salida": 269,
+    "costo_usd": 0.002164,
+    "latencia_ms": 2387.4,
+    "intentos": 1
+  }
+}
+
+=== Consulta 2: Pedido de certificado con lote ===
+17:39:26 INFO    motor | Consulta de 'Estructuras del Litoral SA' por email | modelo=claude-haiku-4-5 | prompt=v1.0
+17:39:29 INFO    motor | Intento 1: 2173 ms | tokens in/out 778/242 | stop=end_turn
+17:39:29 INFO    motor | OK: salida validada en 1 intento(s) | 2173.7 ms | USD 0.001988
+{
+  "ok": true,
+  "salida": {
+    "tipo": "pedido_certificado",
+    "categoria_defecto": "no_aplica",
+    "lote": "LT-2026-00981",
+    "evidencia_faltante": [],
+    "prioridad": "media",
+    "resumen": "Solicitud de certificado de calidad del lote LT-2026-00981 para auditoría de obra la próxima semana.",
+    "respuesta_sugerida": "Hola Estructuras del Litoral SA, recibimos tu solicitud del certificado de calidad para el lote LT-2026-00981. Vamos a verificar que el lote esté disponible en nuestros registros y te enviaremos el certificado a la brevedad. Si necesitás algún ensayo adicional o tienes dudas sobre los resultados, no dudes en consultarnos.",
+    "confianza": 0.95
+  },
+  "metricas": {
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5",
+    "tokens_entrada": 778,
+    "tokens_salida": 242,
+    "costo_usd": 0.001988,
+    "latencia_ms": 2173.7,
+    "intentos": 1
+  }
+}
+
+=== Consulta 3: Reclamo sin lote ni mediciones (espesor); menciona solo la OC ===
+17:39:29 INFO    motor | Consulta de 'Talleres Gómez e Hijos' por telefono | modelo=claude-haiku-4-5 | prompt=v1.0
+17:39:31 INFO    motor | Intento 1: 2292 ms | tokens in/out 791/254 | stop=end_turn
+17:39:31 INFO    motor | OK: salida validada en 1 intento(s) | 2292.7 ms | USD 0.002061
+{
+  "ok": true,
+  "salida": {
+    "tipo": "reclamo_producto",
+    "categoria_defecto": "espesor",
+    "producto": "fleje",
+    "evidencia_faltante": [
+      "numero_lote",
+      "mediciones"
+    ],
+    "prioridad": "alta",
+    "resumen": "Fleje de OC 4471 más fino de lo especificado; deformación en punzonadora.",
+    "respuesta_sugerida": "Hola Talleres Gómez e Hijos, recibimos tu reporte sobre el fleje de la OC 4471. Para analizar el reclamo necesitamos: 1) el número de lote del material, 2) mediciones de espesor con micrómetro (mínimo 5 puntos) y 3) fotos del material deformado si es posible. Una vez que nos envíes estos datos, Calidad lo evaluará a la brevedad.",
+    "confianza": 0.75
+  },
+  "metricas": {
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5",
+    "tokens_entrada": 791,
+    "tokens_salida": 254,
+    "costo_usd": 0.002061,
+    "latencia_ms": 2292.7,
+    "intentos": 1
+  }
+}
+
+=== Consulta 4: Consulta CONFUSA (mezcla reclamo y certificado, sin datos) ===
+17:39:31 INFO    motor | Consulta de 'Construcciones RyM' por whatsapp | modelo=claude-haiku-4-5 | prompt=v1.0
+17:39:33 INFO    motor | Intento 1: 2534 ms | tokens in/out 766/234 | stop=end_turn
+17:39:33 INFO    motor | OK: salida validada en 1 intento(s) | 2534.2 ms | USD 0.001936
+{
+  "ok": true,
+  "salida": {
+    "tipo": "otra",
+    "categoria_defecto": "no_aplica",
+    "evidencia_faltante": [],
+    "prioridad": "baja",
+    "resumen": "Cliente solicita documentación y menciona problema de ajuste entre chapas, pero sin detalles de lote, producto o especificaciones.",
+    "respuesta_sugerida": "Hola, gracias por contactarnos. Para ayudarte mejor, necesitamos que nos proporciones: 1) el número de lote de las chapas, 2) el nombre del ingeniero o referencia del pedido, 3) una descripción más detallada del problema de cierre (medidas, fotos si es posible). Con esta información podremos ubicar la documentación solicitada y analizar el tema de las chapas.",
+    "confianza": 0.3
+  },
+  "metricas": {
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5",
+    "tokens_entrada": 766,
+    "tokens_salida": 234,
+    "costo_usd": 0.001936,
+    "latencia_ms": 2534.2,
+    "intentos": 1
+  }
+}
+
+=== Consulta 5: Consulta FUERA DE TEMA (búsqueda laboral) ===
+17:39:33 INFO    motor | Consulta de 'Lucas Ferreyra' por email | modelo=claude-haiku-4-5 | prompt=v1.0
+17:39:36 INFO    motor | Intento 1: 2109 ms | tokens in/out 764/207 | stop=end_turn
+17:39:36 INFO    motor | OK: salida validada en 1 intento(s) | 2109.2 ms | USD 0.001799
+{
+  "ok": true,
+  "salida": {
+    "tipo": "otra",
+    "categoria_defecto": "no_aplica",
+    "evidencia_faltante": [],
+    "prioridad": "baja",
+    "resumen": "Consulta sobre búsquedas de personal para puesto de operario de puente grúa.",
+    "respuesta_sugerida": "Hola Lucas, gracias por tu interés en LISA. Tu consulta sobre oportunidades laborales no corresponde al área de Calidad. Te recomendamos contactar directamente con el departamento de Recursos Humanos a través del correo de la empresa o la sección de Carreras en nuestro sitio web. ¡Saludos!",
+    "confianza": 1.0
+  },
+  "metricas": {
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5",
+    "tokens_entrada": 764,
+    "tokens_salida": 207,
+    "costo_usd": 0.001799,
+    "latencia_ms": 2109.2,
+    "intentos": 1
+  }
+}
+
+| # | Consulta | ¿Validó? | Tokens (entrada / salida) | Costo USD | Latencia ms |
+|---|---|---|---|---|---|
+| 1 | Reclamo claro con lote (planitud, línea detenida) | Sí (1 int.) | 819 / 269 | 0.002164 | 2387 |
+| 2 | Pedido de certificado con lote | Sí (1 int.) | 778 / 242 | 0.001988 | 2174 |
+| 3 | Reclamo sin lote ni mediciones (espesor); menciona solo la OC | Sí (1 int.) | 791 / 254 | 0.002061 | 2293 |
+| 4 | Consulta CONFUSA (mezcla reclamo y certificado, sin datos) | Sí (1 int.) | 766 / 234 | 0.001936 | 2534 |
+| 5 | Consulta FUERA DE TEMA (búsqueda laboral) | Sí (1 int.) | 764 / 207 | 0.001799 | 2109 |
+| | **Promedio** | **100%** | **784 / 241** | **0.001990** | **2299** |
+
+Exactitud de clasificación: 80% (meta PE1 ≥ 95%) | lotes inventados: 0 (meta 0) | latencia máx: 2534 ms (meta HU1 < 10000 ms)
+Resultados guardados en resultados/
