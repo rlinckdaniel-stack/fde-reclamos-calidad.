@@ -39,7 +39,7 @@ from src.rag.permisos import Usuario  # noqa: E402
 from src.rag.respuesta import construir_prompt, proveedor_por_defecto, responder, EntradaRAG  # noqa: E402
 
 SALIDA = RAIZ / "FDE_PE3_Linck_Daniel.pdf"
-REPO = "https://github.com/rlinckdaniel-stack/fde-reclamos-calidad"
+REPO = "https://github.com/rlinckdaniel-stack/fde-reclamos-calidad."
 K = 3
 
 # Consultas con identificador exacto para comparar híbrida vs. solo vectorial.
@@ -73,6 +73,13 @@ def barrido_codigos() -> dict:
         cuenta["solo_hibrida"] += h and not v; cuenta["solo_vectorial"] += v and not h
         if not (v or h):
             cuenta["ninguna"] += 1; cuenta["fallan"].append(c)
+            r = responder({**entrada("subgerente_calidad", q), "usuario": {"id": "barrido", "rol": "subgerente_calidad"}})
+            if r.requiere_humano:
+                cuenta.setdefault("derivados", []).append(c)
+            elif r.salida and c in r.salida.respuesta_sugerida:
+                cuenta.setdefault("respondidos_ok", []).append(c)
+            else:
+                cuenta.setdefault("respondidos_mal", []).append(c)
     cuenta["n"] = len(cods)
     return cuenta
 
@@ -209,7 +216,12 @@ def construir_pdf(ev: dict) -> None:
     s.append(Paragraph(
         "Contrato: <i>ingestar(carpeta, config)</i> → colección · <i>buscar(consulta, usuario, k)</i> → "
         "[{documento, fragmento_id, texto, puntaje}] · <i>responder(entrada)</i> recibe la <i>Entrada</i> de la PE2 "
-        "+ <i>usuario</i> (EntradaRAG) y devuelve la <i>Salida</i> de la PE2 + <i>fuentes</i> + <i>requiere_humano</i>.", P))
+        "+ <i>usuario</i> (EntradaRAG: sin saber quién pregunta no se pueden aplicar permisos) y devuelve la <i>Salida</i> "
+        "de la PE2 + <i>fuentes</i> + <i>requiere_humano</i>. "
+        + ("Generador <i>extractivo</i>: sin API key, un proveedor offline con la misma interfaz de la PE2 arma la respuesta "
+           "con oraciones textuales de los fragmentos y sus citas; con ANTHROPIC_API_KEY el mismo flujo usa "
+           "claude-haiku-4-5. Los permisos, las fuentes y requiere_humano no dependen del generador."
+           if ev["proveedor"] == "extractivo" else ""), P))
 
     # 1. ingesta
     s.append(Paragraph("1. Ingesta (un solo comando) y metadatos de un fragmento", H2))
@@ -247,16 +259,18 @@ def construir_pdf(ev: dict) -> None:
     s.append(tabla(filas, [24, 62, 40, 16, 40]))
     s.append(Paragraph(
         "Acierto = el fragmento que contiene el identificador (la respuesta) está en el top-3. La vectorial encuentra el "
-        "<i>tema</i> correcto (otro registro u otro defecto del mismo documento) pero no el <i>ítem</i>: para el embedding "
-        "RC-2026-0128 y RC-2026-0133 son casi iguales. BM25 pesa el doble en la fusión cuando la consulta trae un código.", P))
+        "<i>tema</i> correcto (otro registro u otro defecto del mismo documento) pero no el <i>ítem</i>: para las cuatro primeras consultas "
+        "la vectorial devuelve el mismo fragmento como top-1, sin importar el código. BM25 pesa el doble en la fusión cuando la consulta trae un código.", P))
     bz = ev["barrido"]
     s.append(Paragraph(
         f"<b>Barrido completo:</b> una consulta por cada uno de los {bz['n']} identificadores del corpus. Solo vectorial "
         f"acierta {bz['vectorial']}/{bz['n']}; híbrida {bz['hibrida']}/{bz['n']}. La híbrida rescata {bz['solo_hibrida']} "
         f"y pierde {bz['solo_vectorial']}. <b>Límite honesto:</b> {bz['ninguna']} fallan con las dos "
-        f"({', '.join(bz['fallan'])}). Cuando eso pasa el identificador no aparece en lo recuperado y el chequeo de "
-        "evidencia deriva a un humano en vez de responder con el reclamo equivocado. El siguiente paso es un filtro "
-        "exacto por metadato (lote, reclamo, defecto) extraído en la ingesta.", P))
+        f"({', '.join(bz['fallan'])}) en el top-3. Pasados por <i>responder()</i> (que usa k=4): "
+        f"{len(bz.get('derivados', []))} derivan a un humano porque el identificador no aparece en lo recuperado, "
+        f"{len(bz.get('respondidos_ok', []))} {'se responde' if len(bz.get('respondidos_ok', [])) == 1 else 'se responden'} bien ({', '.join(bz.get('respondidos_ok', [])) or '-'}) y "
+        f"{len(bz.get('respondidos_mal', []))} {'se responde' if len(bz.get('respondidos_mal', [])) == 1 else 'se responden'} sin el ítem correcto. Ninguno contesta con el reclamo equivocado. "
+        "El siguiente paso es un filtro exacto por metadato (lote, reclamo, defecto) extraído en la ingesta.", P))
 
     # 4. respuesta y requiere_humano
     s.append(Paragraph("4. Respuesta con fuentes y caso requiere_humano", H2))
@@ -301,18 +315,21 @@ def construir_pdf(ev: dict) -> None:
         filas.append([m["config"], f"{c.estrategia} {c.tamano}/{c.solape}", m["modo"], m["hit_at_k_docs"],
                       m["frag_top1"], m["frag_topk"], m["abstenciones_ok"], m["fugas"], m["aciertos"], m["prompt_chars"]])
     s.append(tabla(filas, [10, 30, 16, 17, 27, 15, 18, 13, 14, 18]))
+    av, bv = med[("A", "vectorial")], med[("B", "vectorial")]
     s.append(Paragraph(
-        f"<b>Resultado:</b> con búsqueda híbrida ganó <b>{ganador}</b> en el fragmento exacto top-1 "
-        f"(A {a['frag_top1']}/8 vs. B {b['frag_top1']}/8); en documento correcto top-{K} empatan "
-        f"({a['hit_at_k_docs']}/8 y {b['hit_at_k_docs']}/8) y las dos abstienen bien (2/2) sin fugas (0). "
-        "La híbrida supera a la vectorial en las dos configuraciones. Total /10 = 8 aciertos de documento + 2 abstenciones.", P))
+        f"<b>Resultado con la métrica pedida</b> (documento correcto entre los {K} primeros, sobre las 10 preguntas): "
+        f"con búsqueda híbrida <b>empatan</b> A {a['aciertos']}/10 y B {b['aciertos']}/10; con solo vectorial "
+        f"<b>gana {'A' if av['aciertos'] > bv['aciertos'] else 'B' if bv['aciertos'] > av['aciertos'] else 'ninguna'}</b> "
+        f"(A {av['aciertos']}/10 vs. B {bv['aciertos']}/10). Con la métrica más estricta (fragmento con la respuesta en "
+        f"1.º lugar) B saca {b['frag_top1']}/8 contra {a['frag_top1']}/8 de A. Las dos abstienen bien (2/2) y no tienen "
+        "fugas. Total /10 = documentos acertados (8) + abstenciones correctas (2).", P))
 
     # 7. decisiones
     s.append(Paragraph("7. Decisiones y trade-offs", H2))
     s.append(Paragraph(
         f"<b>Tamaño de fragmento.</b> Elegí A (por sección, 450 caracteres, solape 80). "
-        + (f"B ganó la métrica top-1 por {b['frag_top1'] - a['frag_top1']} pregunta(s), pero con n=8 esa diferencia es ruido, "
-           "no evidencia. " if b["frag_top1"] > a["frag_top1"] else "")
+        + (f"B saca {b['frag_top1'] - a['frag_top1']} pregunta más en fragmento top-1, pero con n=8 esa "
+           "diferencia es ruido, no evidencia. " if b["frag_top1"] > a["frag_top1"] else "")
         + (f"Además, con solo vectorial B pierde documentos (doc@3 {med[('B','vectorial')]['hit_at_k_docs']}/8 vs. "
            f"{med[('A','vectorial')]['hit_at_k_docs']}/8 de A): los fragmentos largos diluyen el embedding. "
            if med[('B','vectorial')]['hit_at_k_docs'] < med[('A','vectorial')]['hit_at_k_docs'] else "")

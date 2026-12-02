@@ -1,26 +1,26 @@
 {
-  "fecha": "2026-12-02 12:21",
+  "fecha": "2026-12-02 19:48",
   "backend": "chromadb 1.5.9",
   "embeddings": "chroma-default",
   "proveedor": "extractivo",
-  "ingesta_A": "Backend: chromadb 1.5.9 | embeddings: chroma-default (384 dim)\nConfig A: por_seccion, tamaño 450 car., solape 80\n  CAT-DEF-002     6 fragmentos  roles=analista_calidad,subgerente_calidad\n  ET-PRD-003      6 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  FAQ-CLI-001     6 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  INF-COS-2026    3 fragmentos  roles=subgerente_calidad\n  IT-CAL-012      6 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  POL-COM-004     5 fragmentos  roles=comercial,subgerente_calidad\n  PR-CAL-007      9 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  REG-REC-2026    6 fragmentos  roles=analista_calidad,subgerente_calidad\nColección 'lisa_calidad_A': 47 fragmentos de 8 documentos en 5.46 s",
-  "ingesta_B": "Backend: chromadb 1.5.9 | embeddings: chroma-default (384 dim)\nConfig B: ventana_fija, tamaño 1000 car., solape 150\n  CAT-DEF-002     3 fragmentos  roles=analista_calidad,subgerente_calidad\n  ET-PRD-003      2 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  FAQ-CLI-001     2 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  INF-COS-2026    1 fragmentos  roles=subgerente_calidad\n  IT-CAL-012      3 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  POL-COM-004     2 fragmentos  roles=comercial,subgerente_calidad\n  PR-CAL-007      4 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  REG-REC-2026    2 fragmentos  roles=analista_calidad,subgerente_calidad\nColección 'lisa_calidad_B': 19 fragmentos de 8 documentos en 1.97 s",
+  "ingesta_A": "Backend: chromadb 1.5.9 | embeddings: chroma-default (384 dim)\nConfig A: por_seccion, tamaño 450 car., solape 80\n  CAT-DEF-002     6 fragmentos  roles=analista_calidad,subgerente_calidad\n  ET-PRD-003      6 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  FAQ-CLI-001     6 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  INF-COS-2026    3 fragmentos  roles=subgerente_calidad\n  IT-CAL-012      6 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  POL-COM-004     5 fragmentos  roles=comercial,subgerente_calidad\n  PR-CAL-007      9 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  REG-REC-2026    6 fragmentos  roles=analista_calidad,subgerente_calidad\nColección 'lisa_calidad_A': 47 fragmentos de 8 documentos en 3.97 s",
+  "ingesta_B": "Backend: chromadb 1.5.9 | embeddings: chroma-default (384 dim)\nConfig B: ventana_fija, tamaño 1000 car., solape 150\n  CAT-DEF-002     3 fragmentos  roles=analista_calidad,subgerente_calidad\n  ET-PRD-003      2 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  FAQ-CLI-001     2 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  INF-COS-2026    1 fragmentos  roles=subgerente_calidad\n  IT-CAL-012      3 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  POL-COM-004     2 fragmentos  roles=comercial,subgerente_calidad\n  PR-CAL-007      4 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  REG-REC-2026    2 fragmentos  roles=analista_calidad,subgerente_calidad\nColección 'lisa_calidad_B': 19 fragmentos de 8 documentos en 1.41 s",
   "meta_ejemplo": {
     "id": "POL-COM-004#A01",
     "metadatos": {
-      "orden": 1,
-      "titulo": "Política de compensaciones y notas de crédito por reclamos de calidad",
-      "rol_cliente_externo": false,
-      "seccion": "2. Niveles de aprobación",
-      "revision": "2 (vigente desde 2026-04-01)",
       "roles": "comercial,subgerente_calidad",
-      "rol_analista_calidad": false,
+      "rol_subgerente_calidad": true,
+      "fragmento_id": "POL-COM-004#A01",
+      "orden": 1,
       "rol_comercial": true,
+      "revision": "2 (vigente desde 2026-04-01)",
+      "titulo": "Política de compensaciones y notas de crédito por reclamos de calidad",
       "config_fragmentado": "A",
       "archivo": "POL-COM-004_politica_compensaciones.md",
-      "rol_subgerente_calidad": true,
       "documento": "POL-COM-004",
-      "fragmento_id": "POL-COM-004#A01"
+      "rol_cliente_externo": false,
+      "seccion": "2. Niveles de aprobación",
+      "rol_analista_calidad": false
     },
     "texto": "[POL-COM-004 · 2. Niveles de aprobación] El vendedor de la cuenta puede aprobar sin autorización adicional una nota de crédito de hasta el 5 % del va…"
   },
@@ -40,8 +40,8 @@
     "test_sin_evidencia_requiere_humano_y_no_llama_al_modelo            PASSED",
     "test_cita_inexistente_requiere_humano                              PASSED"
   ],
-  "tests_resumen": "14 passed in 21.65s",
-  "tests_total": "35 passed in 22.76s",
+  "tests_resumen": "14 passed in 16.81s",
+  "tests_total": "35 passed in 16.28s",
   "demos": [
     {
       "rol": "analista_calidad",
@@ -98,9 +98,19 @@
       "RC-2026-0128",
       "RC-2026-0139"
     ],
+    "derivados": [
+      "D-05",
+      "LT-2026-00712",
+      "LT-2026-00805",
+      "RC-2026-0128",
+      "RC-2026-0139"
+    ],
+    "respondidos_ok": [
+      "D-12"
+    ],
     "n": 29
   },
-  "resp_ms": 283.1,
+  "resp_ms": 181.3,
   "respuesta": {
     "salida": {
       "tipo": "pedido_certificado",
