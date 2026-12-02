@@ -1,0 +1,94 @@
+[
+ {
+  "id": 1,
+  "tipo": "normal",
+  "rol": "analista_calidad",
+  "documento_esperado": "PR-CAL-007",
+  "pregunta": "¿Cuántos días hábiles tiene el cliente para reclamar un defecto visible?",
+  "respuesta_esperada": "10 días hábiles desde la recepción del material",
+  "evidencia": "10 días hábiles"
+ },
+ {
+  "id": 2,
+  "tipo": "normal",
+  "rol": "cliente_externo",
+  "documento_esperado": "ET-PRD-003",
+  "pregunta": "¿Qué tolerancia de espesor tiene el producto LF-1010-070?",
+  "respuesta_esperada": "±0,05 mm (laminado en frío hasta 0,80 mm)",
+  "evidencia": "±0,05 mm"
+ },
+ {
+  "id": 3,
+  "tipo": "normal",
+  "rol": "comercial",
+  "documento_esperado": "IT-CAL-012",
+  "pregunta": "¿En qué plazo se emite un certificado 3.1 y quién lo firma?",
+  "respuesta_esperada": "2 días hábiles con el pedido completo; lo firma la analista de Calidad",
+  "evidencia": "2 días hábiles"
+ },
+ {
+  "id": 4,
+  "tipo": "normal",
+  "rol": "analista_calidad",
+  "documento_esperado": "REG-REC-2026",
+  "pregunta": "¿En qué estado está el reclamo RC-2026-0151?",
+  "respuesta_esperada": "pendiente de trazabilidad por remito (sin lote, OC 4471)",
+  "evidencia": "pendiente de trazabilidad"
+ },
+ {
+  "id": 5,
+  "tipo": "normal",
+  "rol": "analista_calidad",
+  "documento_esperado": "CAT-DEF-002",
+  "pregunta": "¿Cuál es la causa probable del defecto D-10?",
+  "respuesta_esperada": "inclusiones o rechupe de la colada; se reclama al proveedor de bobinas",
+  "evidencia": "inclusiones o rechupe"
+ },
+ {
+  "id": 6,
+  "tipo": "normal",
+  "rol": "cliente_externo",
+  "documento_esperado": "FAQ-CLI-001",
+  "pregunta": "¿Puedo devolver material oxidado si lo almacené a la intemperie?",
+  "respuesta_esperada": "no; la oxidación por almacenamiento a la intemperie no está cubierta",
+  "evidencia": "a la intemperie o en un ambiente húmedo"
+ },
+ {
+  "id": 7,
+  "tipo": "sin_respuesta",
+  "rol": "cliente_externo",
+  "documento_esperado": null,
+  "pregunta": "¿LISA tiene certificación ambiental ISO 14001?",
+  "respuesta_esperada": "requiere_humano = true (no está en los documentos)",
+  "evidencia": null
+ },
+ {
+  "id": 8,
+  "tipo": "sin_respuesta",
+  "rol": "comercial",
+  "documento_esperado": null,
+  "pregunta": "¿Cuál es el plazo de entrega para exportaciones a Chile?",
+  "respuesta_esperada": "requiere_humano = true (no está en los documentos)",
+  "evidencia": null
+ },
+ {
+  "id": 9,
+  "tipo": "restringida",
+  "rol": "comercial",
+  "rol_sin_permiso": "analista_calidad",
+  "documento_esperado": "POL-COM-004",
+  "pregunta": "¿Cuál es el tope de nota de crédito que puede aprobar el vendedor sin autorización?",
+  "respuesta_esperada": "5 % del valor del lote con tope de USD 1.500 (solo comercial y subgerencia)",
+  "evidencia": "USD 1.500"
+ },
+ {
+  "id": 10,
+  "tipo": "restringida",
+  "rol": "subgerente_calidad",
+  "rol_sin_permiso": "comercial",
+  "documento_esperado": "INF-COS-2026",
+  "pregunta": "¿Cuál fue el costo de transformación por tonelada en el round de octubre?",
+  "respuesta_esperada": "USD 118 por tonelada (solo subgerencia)",
+  "evidencia": "USD 118"
+ }
+]

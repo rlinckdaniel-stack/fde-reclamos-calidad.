@@ -115,3 +115,32 @@ exactitud con cita del documento vigente se evalúa en PE6, cuando el motor teng
 
 La API key va solo en `.env`, que está en `.gitignore`. `.env.example` tiene únicamente los nombres
 de las variables.
+
+---
+
+# PE3 – RAG con permisos y búsqueda híbrida
+
+El motor ahora responde con los documentos del cliente (8 documentos **ficticios** de LISA en
+`documentos/`, cada uno con los roles que pueden leerlo en su front matter).
+
+```bash
+pip install -r requirements.txt
+python -m src.rag.ingesta --todas        # ingesta (config A y B) -> ChromaDB en chroma_db/
+python -m pytest -q                      # 35 tests: 21 de PE2 + 14 de PE3 (permisos por rol)
+python -m src.rag.medicion --k 3         # top-k de las 10 preguntas con las dos configuraciones
+python scripts/generar_pdf_pe3.py        # corre todo y arma FDE_PE3_Linck_Daniel.pdf con la salida real
+python scripts/verificar_pe3.py          # chequea la consigna criterio por criterio (0 fallas = listo)
+```
+
+| Pieza | Archivo | Contrato |
+|---|---|---|
+| Ingesta | `src/rag/ingesta.py` | `ingestar(carpeta, config) -> colección ChromaDB` |
+| Búsqueda | `src/rag/busqueda.py` | `buscar(consulta, usuario, k) -> [{documento, fragmento_id, texto, puntaje, ...}]` |
+| Respuesta | `src/rag/respuesta.py` | `responder(EntradaRAG) -> RespuestaRAG{salida (PE2), fuentes, requiere_humano, motivo}` |
+| Medición | `src/rag/medicion.py` | hit@k por documento y por fragmento, abstención, fugas |
+
+Roles: `cliente_externo`, `comercial`, `analista_calidad`, `subgerente_calidad` (`src/rag/permisos.py`).
+El filtro por rol va como `where` en `collection.query` y `collection.get`: se aplica en la base, no después.
+
+Variables: `RAG_EMBEDDINGS` (`chroma-default` por defecto = all-MiniLM-L6-v2; `lsa` offline; `st:<modelo>`), `RAG_PROVEEDOR`
+(`auto`: LLM de la PE2 si hay API key, si no `extractivo` offline), `RAG_BACKEND=local` fuerza el sustituto.

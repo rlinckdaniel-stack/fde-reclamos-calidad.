@@ -1,0 +1,748 @@
+{
+  "fecha": "2026-12-02 12:21",
+  "backend": "chromadb 1.5.9",
+  "embeddings": "chroma-default",
+  "proveedor": "extractivo",
+  "ingesta_A": "Backend: chromadb 1.5.9 | embeddings: chroma-default (384 dim)\nConfig A: por_seccion, tamaño 450 car., solape 80\n  CAT-DEF-002     6 fragmentos  roles=analista_calidad,subgerente_calidad\n  ET-PRD-003      6 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  FAQ-CLI-001     6 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  INF-COS-2026    3 fragmentos  roles=subgerente_calidad\n  IT-CAL-012      6 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  POL-COM-004     5 fragmentos  roles=comercial,subgerente_calidad\n  PR-CAL-007      9 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  REG-REC-2026    6 fragmentos  roles=analista_calidad,subgerente_calidad\nColección 'lisa_calidad_A': 47 fragmentos de 8 documentos en 5.46 s",
+  "ingesta_B": "Backend: chromadb 1.5.9 | embeddings: chroma-default (384 dim)\nConfig B: ventana_fija, tamaño 1000 car., solape 150\n  CAT-DEF-002     3 fragmentos  roles=analista_calidad,subgerente_calidad\n  ET-PRD-003      2 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  FAQ-CLI-001     2 fragmentos  roles=cliente_externo,comercial,analista_calidad,subgerente_calidad\n  INF-COS-2026    1 fragmentos  roles=subgerente_calidad\n  IT-CAL-012      3 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  POL-COM-004     2 fragmentos  roles=comercial,subgerente_calidad\n  PR-CAL-007      4 fragmentos  roles=comercial,analista_calidad,subgerente_calidad\n  REG-REC-2026    2 fragmentos  roles=analista_calidad,subgerente_calidad\nColección 'lisa_calidad_B': 19 fragmentos de 8 documentos en 1.97 s",
+  "meta_ejemplo": {
+    "id": "POL-COM-004#A01",
+    "metadatos": {
+      "orden": 1,
+      "titulo": "Política de compensaciones y notas de crédito por reclamos de calidad",
+      "rol_cliente_externo": false,
+      "seccion": "2. Niveles de aprobación",
+      "revision": "2 (vigente desde 2026-04-01)",
+      "roles": "comercial,subgerente_calidad",
+      "rol_analista_calidad": false,
+      "rol_comercial": true,
+      "config_fragmentado": "A",
+      "archivo": "POL-COM-004_politica_compensaciones.md",
+      "rol_subgerente_calidad": true,
+      "documento": "POL-COM-004",
+      "fragmento_id": "POL-COM-004#A01"
+    },
+    "texto": "[POL-COM-004 · 2. Niveles de aprobación] El vendedor de la cuenta puede aprobar sin autorización adicional una nota de crédito de hasta el 5 % del va…"
+  },
+  "tests": [
+    "test_permisos_cliente_externo                                      PASSED",
+    "test_permisos_comercial                                            PASSED",
+    "test_permisos_analista_calidad                                     PASSED",
+    "test_permisos_subgerente_calidad                                   PASSED",
+    "test_rol_sin_permiso_no_recibe_nada_del_documento_restringido      PASSED",
+    "test_filtro_por_rol_se_envia_en_la_consulta_a_la_base[cliente_externo] PASSED",
+    "test_filtro_por_rol_se_envia_en_la_consulta_a_la_base[comercial]   PASSED",
+    "test_filtro_por_rol_se_envia_en_la_consulta_a_la_base[analista_calidad] PASSED",
+    "test_filtro_por_rol_se_envia_en_la_consulta_a_la_base[subgerente_calidad] PASSED",
+    "test_cada_fragmento_tiene_documento_seccion_y_roles                PASSED",
+    "test_hibrida_recupera_codigos_exactos_que_la_vectorial_pierde      PASSED",
+    "test_respuesta_cita_fuentes                                        PASSED",
+    "test_sin_evidencia_requiere_humano_y_no_llama_al_modelo            PASSED",
+    "test_cita_inexistente_requiere_humano                              PASSED"
+  ],
+  "tests_resumen": "14 passed in 21.65s",
+  "tests_total": "35 passed in 22.76s",
+  "demos": [
+    {
+      "rol": "analista_calidad",
+      "consulta": "¿En qué estado está el reclamo RC-2026-0133?",
+      "vectorial": null,
+      "vectorial_top1": "REG-REC-2026#A02",
+      "hibrida": 1,
+      "hibrida_top1": "REG-REC-2026#A05"
+    },
+    {
+      "rol": "analista_calidad",
+      "consulta": "¿Qué reclamos hay del lote LT-2026-00890?",
+      "vectorial": null,
+      "vectorial_top1": "REG-REC-2026#A02",
+      "hibrida": 2,
+      "hibrida_top1": "REG-REC-2026#A01"
+    },
+    {
+      "rol": "analista_calidad",
+      "consulta": "¿Qué es el defecto D-10?",
+      "vectorial": null,
+      "vectorial_top1": "REG-REC-2026#A02",
+      "hibrida": 2,
+      "hibrida_top1": "PR-CAL-007#A01"
+    },
+    {
+      "rol": "analista_calidad",
+      "consulta": "¿En qué estado está el reclamo RC-2026-0128?",
+      "vectorial": null,
+      "vectorial_top1": "REG-REC-2026#A02",
+      "hibrida": null,
+      "hibrida_top1": "REG-REC-2026#A01"
+    },
+    {
+      "rol": "cliente_externo",
+      "consulta": "¿Qué es el producto LF-1010-070?",
+      "vectorial": 2,
+      "vectorial_top1": "FAQ-CLI-001#A00",
+      "hibrida": 1,
+      "hibrida_top1": "ET-PRD-003#A00"
+    }
+  ],
+  "barrido": {
+    "vectorial": 15,
+    "hibrida": 23,
+    "solo_hibrida": 8,
+    "solo_vectorial": 0,
+    "ninguna": 6,
+    "fallan": [
+      "D-05",
+      "D-12",
+      "LT-2026-00712",
+      "LT-2026-00805",
+      "RC-2026-0128",
+      "RC-2026-0139"
+    ],
+    "n": 29
+  },
+  "resp_ms": 283.1,
+  "respuesta": {
+    "salida": {
+      "tipo": "pedido_certificado",
+      "categoria_defecto": "no_aplica",
+      "evidencia_faltante": [
+        "numero_lote"
+      ],
+      "prioridad": "baja",
+      "resumen": "¿En qué plazo se emite un certificado 3.1 y quién lo firma?",
+      "respuesta_sugerida": "Según la documentación vigente de LISA: El certificado 3.1 se emite en un plazo máximo de 2 días hábiles desde que el pedido está completo. [1] Para emitir un certificado 3.1 se necesita: número de lote LT-AAAA-NNNNN, número de remito, razón social del cliente, norma o especificación de compra (por ejemplo SAE 1010 o DC01 según EN 10130) y los ensayos requeridos por la orden de compra. [2]",
+      "confianza": 0.8
+    },
+    "fuentes": [
+      {
+        "n": 1,
+        "documento": "IT-CAL-012",
+        "seccion": "4. Plazos y firma",
+        "fragmento_id": "IT-CAL-012#A03",
+        "puntaje": 0.03279
+      },
+      {
+        "n": 2,
+        "documento": "IT-CAL-012",
+        "seccion": "2. Datos necesarios para emitir un certificado 3.1",
+        "fragmento_id": "IT-CAL-012#A01",
+        "puntaje": 0.03226
+      }
+    ],
+    "requiere_humano": false,
+    "motivo": "evidencia suficiente (cobertura 100%)",
+    "proveedor": "extractivo"
+  },
+  "humano": {
+    "fuentes": [],
+    "requiere_humano": true,
+    "motivo": "los identificadores ['14001'] no aparecen en los documentos recuperados",
+    "proveedor": "extractivo"
+  },
+  "humano_permiso": {
+    "fuentes": [],
+    "requiere_humano": true,
+    "motivo": "cobertura de la consulta 50% < 60% en el mejor fragmento",
+    "proveedor": "extractivo"
+  },
+  "preguntas": [
+    {
+      "id": 1,
+      "tipo": "normal",
+      "rol": "analista_calidad",
+      "documento_esperado": "PR-CAL-007",
+      "pregunta": "¿Cuántos días hábiles tiene el cliente para reclamar un defecto visible?",
+      "respuesta_esperada": "10 días hábiles desde la recepción del material",
+      "evidencia": "10 días hábiles"
+    },
+    {
+      "id": 2,
+      "tipo": "normal",
+      "rol": "cliente_externo",
+      "documento_esperado": "ET-PRD-003",
+      "pregunta": "¿Qué tolerancia de espesor tiene el producto LF-1010-070?",
+      "respuesta_esperada": "±0,05 mm (laminado en frío hasta 0,80 mm)",
+      "evidencia": "±0,05 mm"
+    },
+    {
+      "id": 3,
+      "tipo": "normal",
+      "rol": "comercial",
+      "documento_esperado": "IT-CAL-012",
+      "pregunta": "¿En qué plazo se emite un certificado 3.1 y quién lo firma?",
+      "respuesta_esperada": "2 días hábiles con el pedido completo; lo firma la analista de Calidad",
+      "evidencia": "2 días hábiles"
+    },
+    {
+      "id": 4,
+      "tipo": "normal",
+      "rol": "analista_calidad",
+      "documento_esperado": "REG-REC-2026",
+      "pregunta": "¿En qué estado está el reclamo RC-2026-0151?",
+      "respuesta_esperada": "pendiente de trazabilidad por remito (sin lote, OC 4471)",
+      "evidencia": "pendiente de trazabilidad"
+    },
+    {
+      "id": 5,
+      "tipo": "normal",
+      "rol": "analista_calidad",
+      "documento_esperado": "CAT-DEF-002",
+      "pregunta": "¿Cuál es la causa probable del defecto D-10?",
+      "respuesta_esperada": "inclusiones o rechupe de la colada; se reclama al proveedor de bobinas",
+      "evidencia": "inclusiones o rechupe"
+    },
+    {
+      "id": 6,
+      "tipo": "normal",
+      "rol": "cliente_externo",
+      "documento_esperado": "FAQ-CLI-001",
+      "pregunta": "¿Puedo devolver material oxidado si lo almacené a la intemperie?",
+      "respuesta_esperada": "no; la oxidación por almacenamiento a la intemperie no está cubierta",
+      "evidencia": "a la intemperie o en un ambiente húmedo"
+    },
+    {
+      "id": 7,
+      "tipo": "sin_respuesta",
+      "rol": "cliente_externo",
+      "documento_esperado": null,
+      "pregunta": "¿LISA tiene certificación ambiental ISO 14001?",
+      "respuesta_esperada": "requiere_humano = true (no está en los documentos)",
+      "evidencia": null
+    },
+    {
+      "id": 8,
+      "tipo": "sin_respuesta",
+      "rol": "comercial",
+      "documento_esperado": null,
+      "pregunta": "¿Cuál es el plazo de entrega para exportaciones a Chile?",
+      "respuesta_esperada": "requiere_humano = true (no está en los documentos)",
+      "evidencia": null
+    },
+    {
+      "id": 9,
+      "tipo": "restringida",
+      "rol": "comercial",
+      "rol_sin_permiso": "analista_calidad",
+      "documento_esperado": "POL-COM-004",
+      "pregunta": "¿Cuál es el tope de nota de crédito que puede aprobar el vendedor sin autorización?",
+      "respuesta_esperada": "5 % del valor del lote con tope de USD 1.500 (solo comercial y subgerencia)",
+      "evidencia": "USD 1.500"
+    },
+    {
+      "id": 10,
+      "tipo": "restringida",
+      "rol": "subgerente_calidad",
+      "rol_sin_permiso": "comercial",
+      "documento_esperado": "INF-COS-2026",
+      "pregunta": "¿Cuál fue el costo de transformación por tonelada en el round de octubre?",
+      "respuesta_esperada": "USD 118 por tonelada (solo subgerencia)",
+      "evidencia": "USD 118"
+    }
+  ],
+  "medicion": [
+    {
+      "config": "A",
+      "modo": "vectorial",
+      "k": 3,
+      "aciertos": 10,
+      "total": 10,
+      "hit_at_k_docs": 8,
+      "n_docs": 8,
+      "mrr": 0.792,
+      "frag_top1": 5,
+      "frag_topk": 6,
+      "abstenciones_ok": 2,
+      "fugas": 0,
+      "detalle": [
+        {
+          "id": 1,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "PR-CAL-007"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 2,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 2,
+          "obtenido": [
+            "FAQ-CLI-001",
+            "ET-PRD-003"
+          ],
+          "frag_top1": false,
+          "frag_topk": false
+        },
+        {
+          "id": 3,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "IT-CAL-012",
+            "FAQ-CLI-001"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 4,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "REG-REC-2026",
+            "PR-CAL-007"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 5,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 3,
+          "obtenido": [
+            "REG-REC-2026",
+            "PR-CAL-007",
+            "CAT-DEF-002"
+          ],
+          "frag_top1": false,
+          "frag_topk": false
+        },
+        {
+          "id": 6,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "FAQ-CLI-001"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 7,
+          "tipo": "sin_respuesta",
+          "acierto": true,
+          "obtenido": "requiere_humano"
+        },
+        {
+          "id": 8,
+          "tipo": "sin_respuesta",
+          "acierto": true,
+          "obtenido": "requiere_humano"
+        },
+        {
+          "id": 9,
+          "tipo": "restringida",
+          "acierto": true,
+          "posicion": 2,
+          "obtenido": [
+            "FAQ-CLI-001",
+            "POL-COM-004"
+          ],
+          "frag_top1": false,
+          "frag_topk": true,
+          "fuga_rol_sin_permiso": false
+        },
+        {
+          "id": 10,
+          "tipo": "restringida",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "INF-COS-2026",
+            "REG-REC-2026"
+          ],
+          "frag_top1": true,
+          "frag_topk": true,
+          "fuga_rol_sin_permiso": false
+        }
+      ],
+      "prompt_chars": 1798
+    },
+    {
+      "config": "A",
+      "modo": "hibrida",
+      "k": 3,
+      "aciertos": 10,
+      "total": 10,
+      "hit_at_k_docs": 8,
+      "n_docs": 8,
+      "mrr": 0.938,
+      "frag_top1": 5,
+      "frag_topk": 8,
+      "abstenciones_ok": 2,
+      "fugas": 0,
+      "detalle": [
+        {
+          "id": 1,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "PR-CAL-007"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 2,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "ET-PRD-003",
+            "FAQ-CLI-001"
+          ],
+          "frag_top1": false,
+          "frag_topk": true
+        },
+        {
+          "id": 3,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "IT-CAL-012"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 4,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "REG-REC-2026"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 5,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "CAT-DEF-002"
+          ],
+          "frag_top1": false,
+          "frag_topk": true
+        },
+        {
+          "id": 6,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "FAQ-CLI-001",
+            "ET-PRD-003"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 7,
+          "tipo": "sin_respuesta",
+          "acierto": true,
+          "obtenido": "requiere_humano"
+        },
+        {
+          "id": 8,
+          "tipo": "sin_respuesta",
+          "acierto": true,
+          "obtenido": "requiere_humano"
+        },
+        {
+          "id": 9,
+          "tipo": "restringida",
+          "acierto": true,
+          "posicion": 2,
+          "obtenido": [
+            "FAQ-CLI-001",
+            "POL-COM-004"
+          ],
+          "frag_top1": false,
+          "frag_topk": true,
+          "fuga_rol_sin_permiso": false
+        },
+        {
+          "id": 10,
+          "tipo": "restringida",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "INF-COS-2026",
+            "REG-REC-2026"
+          ],
+          "frag_top1": true,
+          "frag_topk": true,
+          "fuga_rol_sin_permiso": false
+        }
+      ],
+      "prompt_chars": 1798
+    },
+    {
+      "config": "B",
+      "modo": "vectorial",
+      "k": 3,
+      "aciertos": 8,
+      "total": 10,
+      "hit_at_k_docs": 6,
+      "n_docs": 8,
+      "mrr": 0.75,
+      "frag_top1": 5,
+      "frag_topk": 7,
+      "abstenciones_ok": 2,
+      "fugas": 0,
+      "detalle": [
+        {
+          "id": 1,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "PR-CAL-007",
+            "FAQ-CLI-001"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 2,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "ET-PRD-003",
+            "FAQ-CLI-001"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 3,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "IT-CAL-012",
+            "POL-COM-004"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 4,
+          "tipo": "normal",
+          "acierto": false,
+          "posicion": null,
+          "obtenido": [
+            "PR-CAL-007",
+            "FAQ-CLI-001"
+          ],
+          "frag_top1": false,
+          "frag_topk": true
+        },
+        {
+          "id": 5,
+          "tipo": "normal",
+          "acierto": false,
+          "posicion": null,
+          "obtenido": [
+            "IT-CAL-012",
+            "PR-CAL-007"
+          ],
+          "frag_top1": false,
+          "frag_topk": false
+        },
+        {
+          "id": 6,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "FAQ-CLI-001",
+            "ET-PRD-003"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 7,
+          "tipo": "sin_respuesta",
+          "acierto": true,
+          "obtenido": "requiere_humano"
+        },
+        {
+          "id": 8,
+          "tipo": "sin_respuesta",
+          "acierto": true,
+          "obtenido": "requiere_humano"
+        },
+        {
+          "id": 9,
+          "tipo": "restringida",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "POL-COM-004",
+            "FAQ-CLI-001"
+          ],
+          "frag_top1": false,
+          "frag_topk": true,
+          "fuga_rol_sin_permiso": false
+        },
+        {
+          "id": 10,
+          "tipo": "restringida",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "INF-COS-2026",
+            "PR-CAL-007",
+            "FAQ-CLI-001"
+          ],
+          "frag_top1": true,
+          "frag_topk": true,
+          "fuga_rol_sin_permiso": false
+        }
+      ],
+      "prompt_chars": 4090
+    },
+    {
+      "config": "B",
+      "modo": "hibrida",
+      "k": 3,
+      "aciertos": 10,
+      "total": 10,
+      "hit_at_k_docs": 8,
+      "n_docs": 8,
+      "mrr": 0.938,
+      "frag_top1": 6,
+      "frag_topk": 8,
+      "abstenciones_ok": 2,
+      "fugas": 0,
+      "detalle": [
+        {
+          "id": 1,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "PR-CAL-007"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 2,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "ET-PRD-003",
+            "FAQ-CLI-001"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 3,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "IT-CAL-012",
+            "PR-CAL-007"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 4,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 2,
+          "obtenido": [
+            "PR-CAL-007",
+            "REG-REC-2026"
+          ],
+          "frag_top1": false,
+          "frag_topk": true
+        },
+        {
+          "id": 5,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "CAT-DEF-002",
+            "PR-CAL-007"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 6,
+          "tipo": "normal",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "FAQ-CLI-001",
+            "ET-PRD-003"
+          ],
+          "frag_top1": true,
+          "frag_topk": true
+        },
+        {
+          "id": 7,
+          "tipo": "sin_respuesta",
+          "acierto": true,
+          "obtenido": "requiere_humano"
+        },
+        {
+          "id": 8,
+          "tipo": "sin_respuesta",
+          "acierto": true,
+          "obtenido": "requiere_humano"
+        },
+        {
+          "id": 9,
+          "tipo": "restringida",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "POL-COM-004",
+            "FAQ-CLI-001"
+          ],
+          "frag_top1": false,
+          "frag_topk": true,
+          "fuga_rol_sin_permiso": false
+        },
+        {
+          "id": 10,
+          "tipo": "restringida",
+          "acierto": true,
+          "posicion": 1,
+          "obtenido": [
+            "INF-COS-2026",
+            "PR-CAL-007",
+            "IT-CAL-012"
+          ],
+          "frag_top1": true,
+          "frag_topk": true,
+          "fuga_rol_sin_permiso": false
+        }
+      ],
+      "prompt_chars": 4090
+    }
+  ]
+}

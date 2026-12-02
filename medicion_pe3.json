@@ -1,0 +1,502 @@
+[
+  {
+    "config": "A",
+    "modo": "vectorial",
+    "k": 3,
+    "aciertos": 10,
+    "total": 10,
+    "hit_at_k_docs": 8,
+    "n_docs": 8,
+    "mrr": 0.792,
+    "frag_top1": 5,
+    "frag_topk": 6,
+    "abstenciones_ok": 2,
+    "fugas": 0,
+    "detalle": [
+      {
+        "id": 1,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "PR-CAL-007"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 2,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 2,
+        "obtenido": [
+          "FAQ-CLI-001",
+          "ET-PRD-003"
+        ],
+        "frag_top1": false,
+        "frag_topk": false
+      },
+      {
+        "id": 3,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "IT-CAL-012",
+          "FAQ-CLI-001"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 4,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "REG-REC-2026",
+          "PR-CAL-007"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 5,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 3,
+        "obtenido": [
+          "REG-REC-2026",
+          "PR-CAL-007",
+          "CAT-DEF-002"
+        ],
+        "frag_top1": false,
+        "frag_topk": false
+      },
+      {
+        "id": 6,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "FAQ-CLI-001"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 7,
+        "tipo": "sin_respuesta",
+        "acierto": true,
+        "obtenido": "requiere_humano"
+      },
+      {
+        "id": 8,
+        "tipo": "sin_respuesta",
+        "acierto": true,
+        "obtenido": "requiere_humano"
+      },
+      {
+        "id": 9,
+        "tipo": "restringida",
+        "acierto": true,
+        "posicion": 2,
+        "obtenido": [
+          "FAQ-CLI-001",
+          "POL-COM-004"
+        ],
+        "frag_top1": false,
+        "frag_topk": true,
+        "fuga_rol_sin_permiso": false
+      },
+      {
+        "id": 10,
+        "tipo": "restringida",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "INF-COS-2026",
+          "REG-REC-2026"
+        ],
+        "frag_top1": true,
+        "frag_topk": true,
+        "fuga_rol_sin_permiso": false
+      }
+    ]
+  },
+  {
+    "config": "A",
+    "modo": "hibrida",
+    "k": 3,
+    "aciertos": 10,
+    "total": 10,
+    "hit_at_k_docs": 8,
+    "n_docs": 8,
+    "mrr": 0.938,
+    "frag_top1": 5,
+    "frag_topk": 8,
+    "abstenciones_ok": 2,
+    "fugas": 0,
+    "detalle": [
+      {
+        "id": 1,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "PR-CAL-007"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 2,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "ET-PRD-003",
+          "FAQ-CLI-001"
+        ],
+        "frag_top1": false,
+        "frag_topk": true
+      },
+      {
+        "id": 3,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "IT-CAL-012"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 4,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "REG-REC-2026"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 5,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "CAT-DEF-002"
+        ],
+        "frag_top1": false,
+        "frag_topk": true
+      },
+      {
+        "id": 6,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "FAQ-CLI-001",
+          "ET-PRD-003"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 7,
+        "tipo": "sin_respuesta",
+        "acierto": true,
+        "obtenido": "requiere_humano"
+      },
+      {
+        "id": 8,
+        "tipo": "sin_respuesta",
+        "acierto": true,
+        "obtenido": "requiere_humano"
+      },
+      {
+        "id": 9,
+        "tipo": "restringida",
+        "acierto": true,
+        "posicion": 2,
+        "obtenido": [
+          "FAQ-CLI-001",
+          "POL-COM-004"
+        ],
+        "frag_top1": false,
+        "frag_topk": true,
+        "fuga_rol_sin_permiso": false
+      },
+      {
+        "id": 10,
+        "tipo": "restringida",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "INF-COS-2026",
+          "REG-REC-2026"
+        ],
+        "frag_top1": true,
+        "frag_topk": true,
+        "fuga_rol_sin_permiso": false
+      }
+    ]
+  },
+  {
+    "config": "B",
+    "modo": "vectorial",
+    "k": 3,
+    "aciertos": 8,
+    "total": 10,
+    "hit_at_k_docs": 6,
+    "n_docs": 8,
+    "mrr": 0.75,
+    "frag_top1": 5,
+    "frag_topk": 7,
+    "abstenciones_ok": 2,
+    "fugas": 0,
+    "detalle": [
+      {
+        "id": 1,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "PR-CAL-007",
+          "FAQ-CLI-001"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 2,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "ET-PRD-003",
+          "FAQ-CLI-001"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 3,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "IT-CAL-012",
+          "POL-COM-004"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 4,
+        "tipo": "normal",
+        "acierto": false,
+        "posicion": null,
+        "obtenido": [
+          "PR-CAL-007",
+          "FAQ-CLI-001"
+        ],
+        "frag_top1": false,
+        "frag_topk": true
+      },
+      {
+        "id": 5,
+        "tipo": "normal",
+        "acierto": false,
+        "posicion": null,
+        "obtenido": [
+          "IT-CAL-012",
+          "PR-CAL-007"
+        ],
+        "frag_top1": false,
+        "frag_topk": false
+      },
+      {
+        "id": 6,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "FAQ-CLI-001",
+          "ET-PRD-003"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 7,
+        "tipo": "sin_respuesta",
+        "acierto": true,
+        "obtenido": "requiere_humano"
+      },
+      {
+        "id": 8,
+        "tipo": "sin_respuesta",
+        "acierto": true,
+        "obtenido": "requiere_humano"
+      },
+      {
+        "id": 9,
+        "tipo": "restringida",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "POL-COM-004",
+          "FAQ-CLI-001"
+        ],
+        "frag_top1": false,
+        "frag_topk": true,
+        "fuga_rol_sin_permiso": false
+      },
+      {
+        "id": 10,
+        "tipo": "restringida",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "INF-COS-2026",
+          "PR-CAL-007",
+          "FAQ-CLI-001"
+        ],
+        "frag_top1": true,
+        "frag_topk": true,
+        "fuga_rol_sin_permiso": false
+      }
+    ]
+  },
+  {
+    "config": "B",
+    "modo": "hibrida",
+    "k": 3,
+    "aciertos": 10,
+    "total": 10,
+    "hit_at_k_docs": 8,
+    "n_docs": 8,
+    "mrr": 0.938,
+    "frag_top1": 6,
+    "frag_topk": 8,
+    "abstenciones_ok": 2,
+    "fugas": 0,
+    "detalle": [
+      {
+        "id": 1,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "PR-CAL-007"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 2,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "ET-PRD-003",
+          "FAQ-CLI-001"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 3,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "IT-CAL-012",
+          "PR-CAL-007"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 4,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 2,
+        "obtenido": [
+          "PR-CAL-007",
+          "REG-REC-2026"
+        ],
+        "frag_top1": false,
+        "frag_topk": true
+      },
+      {
+        "id": 5,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "CAT-DEF-002",
+          "PR-CAL-007"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 6,
+        "tipo": "normal",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "FAQ-CLI-001",
+          "ET-PRD-003"
+        ],
+        "frag_top1": true,
+        "frag_topk": true
+      },
+      {
+        "id": 7,
+        "tipo": "sin_respuesta",
+        "acierto": true,
+        "obtenido": "requiere_humano"
+      },
+      {
+        "id": 8,
+        "tipo": "sin_respuesta",
+        "acierto": true,
+        "obtenido": "requiere_humano"
+      },
+      {
+        "id": 9,
+        "tipo": "restringida",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "POL-COM-004",
+          "FAQ-CLI-001"
+        ],
+        "frag_top1": false,
+        "frag_topk": true,
+        "fuga_rol_sin_permiso": false
+      },
+      {
+        "id": 10,
+        "tipo": "restringida",
+        "acierto": true,
+        "posicion": 1,
+        "obtenido": [
+          "INF-COS-2026",
+          "PR-CAL-007",
+          "IT-CAL-012"
+        ],
+        "frag_top1": true,
+        "frag_topk": true,
+        "fuga_rol_sin_permiso": false
+      }
+    ]
+  }
+]

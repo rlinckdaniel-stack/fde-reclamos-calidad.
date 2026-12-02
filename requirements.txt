@@ -4,3 +4,8 @@ pydantic>=2.7
 python-dotenv>=1.0
 reportlab>=4.0
 pytest>=8.0
+# PE3 – RAG
+chromadb>=0.5          # base vectorial (si falta, el código usa un sustituto local y lo avisa)
+numpy>=1.26
+scikit-learn>=1.4      # embedding offline LSA (RAG_EMBEDDINGS=lsa)
+# sentence-transformers  # opcional: RAG_EMBEDDINGS=st:intfloat/multilingual-e5-small

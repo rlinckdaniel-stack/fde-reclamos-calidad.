@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.log
+!resultados/*.log
+FDE_PE2_*.pdf
+chroma_db/
+FDE_PE*.pdf
